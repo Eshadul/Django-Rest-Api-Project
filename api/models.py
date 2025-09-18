@@ -16,3 +16,24 @@ class Company(models.Model):
     )
     added_date = models.DateTimeField(auto_now=True)
     active = models.BooleanField(default=True)
+    
+    def __str__(self):
+        return self.name
+
+
+
+
+class Employee(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField(max_length=254)        # use EmailField
+    address = models.CharField(max_length=200, blank=True)
+    phone = models.CharField(max_length=15, blank=True)
+    about = models.TextField(blank=True)
+    
+    POSITION_CHOICES = [
+        ('manager', 'Manager'),
+        ('sd', 'Software Developer'),
+        ('pl', 'Project Leader'),
+    ]
+    position = models.CharField(max_length=50, choices=POSITION_CHOICES)
+    company = models.ForeignKey(Company, on_delete=models.CASCADE)
